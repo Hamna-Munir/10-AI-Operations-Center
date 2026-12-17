@@ -34,9 +34,9 @@ flowchart TB
 | Layer | Responsibility | Folder | Status |
 |---|---|---|---|
 | Dashboard | Show tasks, KPIs, activity; collect user input and approvals | `app.py`, `pages/` | ✅ initial dashboard · 🔜 pages Day 65–68 |
-| Workflow Engine | Apply rules, set priorities, route tasks, track execution | `src/workflows/` | 🔜 Day 65 |
-| AI Agents | Understand requests, summarize, draft (email, reports) | `src/agents/` | 🔜 Day 66+ |
-| Integrations | Talk to email, calendar and CRM through one interface | `src/integrations/` | 🔜 Day 66–67 |
+| Workflow Engine | Apply rules, set priorities, route tasks, track execution | `src/workflows/` | ✅ task manager + engine (Day 65), approvals + scheduler (Day 66) |
+| AI Agents | Understand requests, summarize, draft (email, reports) | `src/agents/` | ✅ email agent (Day 66) · 🔜 reporting agent (Day 68) |
+| Integrations | Talk to email, calendar and CRM through one interface | `src/integrations/` | ✅ email (mock + SMTP) and calendar (mock) (Day 66) · 🔜 CRM (Day 67) |
 | Services | Analytics, reports, notifications, activity log | `src/services/` | 🔜 Day 68 |
 | Core | Settings, data models, database access | `src/core/` | ✅ config, schemas, database |
 | Utils | Shared helpers (e.g. 3D donut chart) | `src/utils/` | ✅ helpers |
@@ -71,16 +71,17 @@ flowchart LR
 | `status` | TEXT | Pending, In Progress, Completed, Overdue |
 | `created_at` | TEXT | ISO 8601, UTC |
 
-The same rules are enforced twice: by Pydantic models (`src/core/schemas.py`) and by `CHECK` constraints in `database/schema.sql`.
+`due_at` (optional, UTC) was added on Day 65. The same rules are enforced twice: by Pydantic models (`src/core/schemas.py`) and by `CHECK` constraints in `database/schema.sql`.
 
 ### Planned 🔜
 
 | Table | Purpose | Day |
 |---|---|---|
-| `workflow_runs` | One row per workflow execution and its result | 65 |
+| ~~`workflow_runs`~~ | ✅ Built on Day 65: one row per rule execution, steps stored as JSON | 65 |
 | `customers` | CRM-style customer records | 67 |
-| `emails` | Drafts and their approval state | 66 |
-| `meetings` | Scheduled meetings | 66 |
+| ~~`emails`~~ | ✅ Built on Day 66: drafts and sent emails (mock or live) | 66 |
+| ~~`meetings`~~ | ✅ Built on Day 66: proposed, scheduled and cancelled meetings | 66 |
+| ~~`approvals`~~ | ✅ Built on Day 66: a person approves or rejects workflow steps | 66 |
 | `activity_log` | Every action, who/what did it, outcome | 68 |
 | `notifications` | Alerts shown to the user | 68 |
 
