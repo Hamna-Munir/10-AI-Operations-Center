@@ -30,10 +30,10 @@ Routine actions are handled by **rule-based automation** (`if X, then Y`). Tasks
 
 | Module | What it does | Status |
 |---|---|---|
-| Dashboard | KPIs, recent tasks, activity feed, workflow overview | 🚧 Day 64 (initial layout) |
-| Task & Workflow Engine | Create tasks, set priority, track status, run workflows | ⏳ Day 65 |
-| Email Assistant | Draft emails with AI, approve before sending | ⏳ Day 66 |
-| Scheduling | Meeting workflows with approval | ⏳ Day 66 |
+| Dashboard | KPIs, recent tasks, upcoming meetings, workflow overview (draggable cards) | ✅ Day 64–66 |
+| Task & Workflow Engine | Task lifecycle, due dates, rules, workflow run log, Tasks and Workflows pages | ✅ Day 65 |
+| Email Assistant | Draft replies (template, or your LLM), edit and approve before sending. Mock sending by default, SMTP optional | ✅ Day 66 |
+| Scheduling | Propose a free slot, approve, schedule. Mock calendar, `.ics` export | ✅ Day 66 |
 | CRM | Customer records and follow-ups | ⏳ Day 67 |
 | Reports & Notifications | Metrics, reports, activity log, alerts | ⏳ Day 68 |
 | Integration & Controls | Error handling, approval controls, system assembly | ⏳ Day 69 |
